@@ -1,19 +1,22 @@
-Implement GET using Spring:
+ **Implement GET using Spring:**
 
-`// This is an inner class
-    // It will execute in the background
-    // It is called using HttpRequestTask.execute() method
-    // Responsible to GET a single object from provided link
-    // Also requires Authentication
-    private class HttpRequestTask extends AsyncTask<Void, Void, ResponseEntity<Person>> {
-        @Override
-        protected ResponseEntity<Person> doInBackground(Void... params) {
-            try {
-                //URL of the REST API GET method
+ **This is an inner class**
+ **It will execute in the background**
+ **It is called using HttpRequestTask.execute() method**
+ **Responsible to GET a single object from provided link**
+ **Also requires Authentication**
+
+`    `private class HttpRequestTask extends AsyncTask<Void, Void, ResponseEntity<Person>> {`
+        `@Override`
+        `protected ResponseEntity<Person> doInBackground(Void... params) {`
+            `try {`
+                //URL to get the person stored with ID = 1
                 final String url = "http://192.168.56.1:45455/api/Person/1";
                 
-                //Used for converting Jackson to Http
+                //RestTemplate is a spring object which is used to communicate with the REST API
                 RestTemplate restTemplate = new RestTemplate();
+
+// Resttemplate will resturn a response in jason format, we need to convert it
                 restTemplate.getMessageConverters().add(new MappingJackson2HttpMessageConverter());
 
                 //Headers are used to add additional parameters to a link
@@ -42,7 +45,7 @@ Implement GET using Spring:
         protected void onPostExecute(ResponseEntity<Person> personReturned) {
             TextView greetingIdText =  findViewById(R.id.tvID);
             
-            // getBody() function is used to convert ResponseEntity into normal object
+            // getBody() read the body of the resttemplate object which is returned
             Person person = personReturned.getBody(); 
             
             //Display
@@ -58,4 +61,4 @@ Implement GET using Spring:
 
     }
 ***
-`
+`### 
